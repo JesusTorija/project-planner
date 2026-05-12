@@ -718,7 +718,22 @@
   <div class="logo">Cognodata <span>·</span> Proyectos</div>
   <div class="header-right">
     <div class="header-badge">Asana conectado</div>
-    <div style="font-size:11px;color:var(--text-faint);font-family:monospace;">v2026-05-12</div>
+    <div id="version-badge" style="font-size:11px;color:var(--text-faint);font-family:monospace;"></div>
+    <script>
+      (function() {
+        const now = new Date();
+        const fmt = new Intl.DateTimeFormat('es-ES', {
+          timeZone: 'Europe/Madrid',
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit'
+        });
+        const parts = fmt.formatToParts(now);
+        const p = {};
+        parts.forEach(({type, value}) => { p[type] = value; });
+        document.getElementById('version-badge').textContent =
+          `v${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+      })();
+    </script>
   </div>
 </header>
 
